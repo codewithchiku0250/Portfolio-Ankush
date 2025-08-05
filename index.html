@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankush - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-x: hidden;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+        }
+        header h1 {
+            font-size: 2.5em;
+            color: #38bdf8;
+        }
+        nav {
+            text-align: center;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            background: rgba(30, 41, 59, 0.6);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #38bdf8;
+        }
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(30, 41, 59, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+        .skills span {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            margin: 5px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Ankush.jpg.png" alt="Ankush">
+    <h1>Ankush</h1>
+    <p>Engineer | Developer | Coder</p>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am Ankush, an engineering student, software developer, and passionate coder. 
+    I specialize in building modern web and app projects with clean design and optimized performance.</p>
+</section>
+
+<section id="skills" class="skills">
+    <h2>Skills</h2>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Python</span>
+    <span>AI/ML</span>
+    <span>App Development</span>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <p>1. AI Study Assistant</p>
+    <p>2. Fantasy Sports App (Bharat11)</p>
+    <p>3. Snake Game with Pygame</p>
+    <p>4. Heart Attack Prediction ML Model</p>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: ankush@Developer.com</p>
+    <p>Phone: +91 9798049396</p>
+</section>
+
+<footer>
+    <p>© 2025 Ankush | All Rights Reserved</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll('section');
+
+    function revealSections() {
+        const triggerBottom = window.innerHeight * 0.85;
+        sections.forEach(section => {
+            const boxTop = section.getBoundingClientRect().top;
+            if (boxTop < triggerBottom) {
+                section.classList.add('visible');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+</script>
+
+</body>
+</html>
